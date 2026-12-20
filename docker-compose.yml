@@ -1,0 +1,8 @@
+services:
+  chess-review-api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - STOCKFISH_PATH=/usr/games/stockfish

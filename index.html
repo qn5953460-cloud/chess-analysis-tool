@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Chess Review — Hybrid</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">♞</span><div><b>CHESS REVIEW</b><small>HYBRID ANALYSIS STUDIO</small></div></div>
+  <div class="top-actions"><span id="engineStatus" class="status"><i></i> Engine not started</span><button id="settingsBtn" class="ghost">⚙ Settings</button></div>
+</header>
+<main class="layout">
+  <section class="left">
+    <div class="game-head"><div><div class="eyebrow">GAME REVIEW</div><h1 id="gameTitle">Import a chess game</h1><p id="gameMeta">Paste PGN or load a .pgn file to begin.</p></div><label class="upload-btn">＋ Open PGN<input id="pgnFile" type="file" accept=".pgn,.txt"></label></div>
+    <div class="board-wrap">
+      <div class="evalbar"><div id="evalFill"></div><span id="evalText">0.0</span></div>
+      <div class="board-area"><div id="board" class="board" aria-label="Chess board"></div></div>
+    </div>
+    <div class="board-controls">
+      <button id="firstBtn" title="First">|◀</button><button id="prevBtn" title="Previous">◀</button><button id="nextBtn" title="Next">▶</button><button id="lastBtn" title="Last">▶|</button>
+      <span id="plyLabel">No game loaded</span>
+      <button id="flipBtn" class="ghost">⇄ Flip</button>
+    </div>
+    <div class="moves-panel"><div class="panel-title"><b>Moves</b><span id="moveCount">0 plies</span></div><div id="moves" class="moves"><div class="empty">Your game notation will appear here.</div></div></div>
+  </section>
+  <aside class="right">
+    <section class="card import-card">
+      <div class="panel-title"><b>Import game</b><span class="pill">PGN</span></div>
+      <textarea id="pgnInput" spellcheck="false" placeholder='[Event "Casual Game"]&#10;1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *'></textarea>
+      <div class="row"><button id="loadBtn" class="primary">Load game</button><button id="sampleBtn" class="secondary">Load sample</button></div>
+      <p id="importError" class="error"></p>
+    </section>
+    <section class="card review-card">
+      <div class="panel-title"><b>Game analysis</b><span id="analysisProgress" class="muted">Not analyzed</span></div>
+      <div class="accuracy"><div><small>WHITE ACCURACY</small><strong id="whiteAcc">—</strong></div><div><small>BLACK ACCURACY</small><strong id="blackAcc">—</strong></div></div>
+      <div class="row controls"><label>Depth <select id="depth"><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option></select></label><label>Engine <select id="engineMode"><option value="browser">This device (WASM)</option><option value="server">Local server</option></select></label></div>
+      <button id="analyzeBtn" class="primary full">▶ Analyze entire game</button>
+      <button id="stopBtn" class="secondary full" disabled>Stop analysis</button>
+      <div class="chart-wrap"><canvas id="evalChart" height="110"></canvas></div>
+      <div class="legend"><span>White advantage</span><span>Black advantage</span></div>
+    </section>
+    <section class="card move-review">
+      <div class="panel-title"><b>Selected move</b><span id="moveBadge" class="move-badge">—</span></div>
+      <div id="moveHeadline" class="headline">Import and analyze a game</div>
+      <p id="moveExplanation" class="muted">Select a move to inspect its evaluation and best continuation.</p>
+      <div class="statline"><span>Evaluation</span><b id="moveEval">—</b></div>
+      <div class="statline"><span>Best move</span><b id="bestMove">—</b></div>
+      <div class="statline"><span>Best line</span><b id="bestLine" class="pv">—</b></div>
+      <div id="allMoves" class="all-moves"></div>
+    </section>
+    <section class="card"><div class="panel-title"><b>Export</b></div><button id="exportBtn" class="secondary full">↓ Download analysis JSON</button></section>
+  </aside>
+</main>
+<dialog id="settingsDialog">
+  <form method="dialog" class="dialog-inner">
+    <div class="panel-title"><b>Hybrid server settings</b><button class="icon-btn">✕</button></div>
+    <label>Backend API URL<input id="apiUrl" value="http://localhost:8000" placeholder="http://192.168.1.20:8000"></label>
+    <p class="muted">Use the LAN IP of your old computer when accessing this page from another device.</p>
+    <div class="row"><button id="checkServerBtn" type="button" class="secondary">Check server</button><span id="serverCheck" class="muted"></span></div>
+    <button class="primary full">Save and close</button>
+  </form>
+</dialog>
+<footer>Analysis powered by Stockfish • Local-first • No Chess.com account required</footer>
+</body></html>
